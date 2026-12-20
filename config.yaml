@@ -1,0 +1,23 @@
+# Every number here is an ASSUMPTION, not real data. Basis in docs/assumptions.md.
+daily_submissions: 2000
+approval_time:            # days, lognormal
+  median_days: 2.0
+  sigma: 1.0              # gives ~18% over 5 days, ~5% over 10 days
+  model_residual_sd: 0.6  # how well the date model predicts each user's wait
+promised_days_control: 2  # generic "24-48 hours" message in the current app
+max_follow_up_days: 30
+support:
+  base_daily_prob: 0.05
+  overdue_multiplier: 2.0         # control: doubles after the promised time
+  treatment_before_date: 0.75     # tracker: contacts -25% while date not passed
+  treatment_after_missed: 1.5     # tracker: +50% vs overdue control once the date is missed
+abandon:
+  base_daily_prob: 0.015
+  treatment_multiplier: 0.90
+honest_message_days: 8           # static "usually done within 8 days" = 90th percentile of all waits, same accuracy bar as the tracker
+date_percentile: 0.90             # shown date = this percentile of predicted wait
+decision_rule:
+  min_relative_drop: 0.18
+  min_date_accuracy: 0.90
+  alpha: 0.05
+  power: 0.80

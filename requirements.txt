@@ -1,0 +1,8 @@
+numpy
+pandas
+scipy
+pyyaml
+plotly
+streamlit
+google-play-scraper
+pytest
